@@ -1,0 +1,40 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# IDE / editor
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Runtime / logs
+*.log
+
+# Project outputs and caches
+out/
+cache/
+
+# Large intermediate artifacts
+*.pt
+*.pth
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+# Notebook checkpoints
+.ipynb_checkpoints/

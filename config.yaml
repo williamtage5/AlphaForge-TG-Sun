@@ -1,0 +1,41 @@
+exp_name: "aff_only_multifold_longrange"
+mode: "walk_forward"  # single_split | walk_forward
+cuda: 0
+smoke: false
+seeds: [0]
+
+paths:
+  qlib_data_path: "/root/autodl-tmp/qlib/qlib_data/cn_data_rolling"
+  output_dir: "/root/AlphaForge/AlphaForge_for_Target_Feature_and_TimeRange/out"
+  cache_dir: "/root/AlphaForge/AlphaForge_for_Target_Feature_and_TimeRange/cache"
+
+data:
+  instruments: "csi300"
+  freq: "day"
+
+single_split:
+  train_start: "2010-01-01"
+  train_end: "2018-12-31"
+  valid_start: "2019-01-01"
+  valid_end: "2019-12-31"
+  test_start: "2020-01-01"
+  test_end: "2020-09-25"
+
+walk_forward:
+  global_start: "2008-01-01"
+  global_end: "2020-09-25"
+  train_days: 3000
+  valid_days: 252
+  test_days: 126
+  stride_days: 126
+
+stage1:
+  zoo_size: 100
+  corr_thresh: 0.7
+  ic_thresh: 0.03
+  icir_thresh: 0.1
+  max_outer_loops: -1
+
+stage2:
+  n_factors: 10
+  window: inf
